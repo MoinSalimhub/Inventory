@@ -1,0 +1,65 @@
+<!-- Template file -->
+{% extends "base.html" %}
+
+{% block title %}Journal Entries - Accounting{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Journal Entries</h1>
+    <a href="#" class="btn btn-primary">
+        <i class="fas fa-plus"></i> New Entry
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5 class="card-title mb-0">Journal Entries</h5>
+    </div>
+    <div class="card-body">
+        {% if entries %}
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Entry #</th>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Debit Account</th>
+                        <th>Credit Account</th>
+                        <th>Amount</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for entry in entries %}
+                    <tr>
+                        <td>{{ entry.entry_number }}</td>
+                        <td>{{ entry.entry_date.strftime('%Y-%m-%d') }}</td>
+                        <td>{{ entry.description }}</td>
+                        <td>{{ entry.debit_account.name }} ({{ entry.debit_account.code }})</td>
+                        <td>{{ entry.credit_account.name }} ({{ entry.credit_account.code }})</td>
+                        <td>${{ "%.2f"|format(entry.debit_amount) }}</td>
+                        <td>
+                            <div class="btn-group btn-group-sm">
+                                <a href="#" class="btn btn-outline-primary">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a href="#" class="btn btn-outline-warning">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-4">
+            <i class="fas fa-book fa-3x text-muted mb-3"></i>
+            <p class="text-muted">No journal entries found. <a href="#">Create your first journal entry</a>.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

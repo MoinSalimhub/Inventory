@@ -1,0 +1,165 @@
+<!-- Template file -->
+{% extends "base.html" %}
+
+{% block title %}Balance Sheet - Financial Reports{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Balance Sheet</h1>
+    <div>
+        <button onclick="window.print()" class="btn btn-outline-primary">
+            <i class="fas fa-print"></i> Print
+        </button>
+        <a href="#" class="btn btn-outline-success">
+            <i class="fas fa-download"></i> Export
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5 class="card-title mb-0">Balance Sheet as of {{ current_date.strftime('%B %d, %Y') }}</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h6 class="card-title mb-0">Assets</h6>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-sm">
+                            <tr>
+                                <td><strong>Current Assets</strong></td>
+                                <td class="text-end"></td>
+                            </tr>
+                            <tr>
+                                <td style="padding-left: 20px;">Cash</td>
+                                <td class="text-end">$25,000.00</td>
+                            </tr>
+                            <tr>
+                                <td style="padding-left: 20px;">Accounts Receivable</td>
+                                <td class="text-end">$15,000.00</td>
+                            </tr>
+                            <tr>
+                                <td style="padding-left: 20px;">Inventory</td>
+                                <td class="text-end">$45,000.00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Total Current Assets</strong></td>
+                                <td class="text-end"><strong>$85,000.00</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Fixed Assets</strong></td>
+                                <td class="text-end"></td>
+                            </tr>
+                            <tr>
+                                <td style="padding-left: 20px;">Equipment</td>
+                                <td class="text-end">$50,000.00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Total Fixed Assets</strong></td>
+                                <td class="text-end"><strong>$50,000.00</strong></td>
+                            </tr>
+                            <tr class="table-active">
+                                <td><strong>TOTAL ASSETS</strong></td>
+                                <td class="text-end"><strong>$135,000.00</strong></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h6 class="card-title mb-0">Liabilities & Equity</h6>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-sm">
+                            <tr>
+                                <td><strong>Current Liabilities</strong></td>
+                                <td class="text-end"></td>
+                            </tr>
+                            <tr>
+                                <td style="padding-left: 20px;">Accounts Payable</td>
+                                <td class="text-end">$20,000.00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Total Current Liabilities</strong></td>
+                                <td class="text-end"><strong>$20,000.00</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Long-term Liabilities</strong></td>
+                                <td class="text-end"></td>
+                            </tr>
+                            <tr>
+                                <td style="padding-left: 20px;">Loans Payable</td>
+                                <td class="text-end">$30,000.00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Total Long-term Liabilities</strong></td>
+                                <td class="text-end"><strong>$30,000.00</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Equity</strong></td>
+                                <td class="text-end"></td>
+                            </tr>
+                            <tr>
+                                <td style="padding-left: 20px;">Owner's Capital</td>
+                                <td class="text-end">$80,000.00</td>
+                            </tr>
+                            <tr>
+                                <td style="padding-left: 20px;">Retained Earnings</td>
+                                <td class="text-end">$5,000.00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Total Equity</strong></td>
+                                <td class="text-end"><strong>$85,000.00</strong></td>
+                            </tr>
+                            <tr class="table-active">
+                                <td><strong>TOTAL LIABILITIES & EQUITY</strong></td>
+                                <td class="text-end"><strong>$135,000.00</strong></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mt-4">
+    <div class="card-header">
+        <h5 class="card-title mb-0">Report Summary</h5>
+    </div>
+    <div class="card-body">
+        <div class="row text-center">
+            <div class="col-md-4">
+                <div class="card bg-light">
+                    <div class="card-body">
+                        <h3 class="text-primary">$135,000</h3>
+                        <p class="mb-0">Total Assets</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-light">
+                    <div class="card-body">
+                        <h3 class="text-success">$50,000</h3>
+                        <p class="mb-0">Total Liabilities</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-light">
+                    <div class="card-body">
+                        <h3 class="text-info">$85,000</h3>
+                        <p class="mb-0">Total Equity</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,156 @@
+<!-- Template file -->
+{% extends "base.html" %}
+
+{% block title %}Income Statement - Financial Reports{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Income Statement</h1>
+    <div>
+        <button onclick="window.print()" class="btn btn-outline-primary">
+            <i class="fas fa-print"></i> Print
+        </button>
+        <a href="#" class="btn btn-outline-success">
+            <i class="fas fa-download"></i> Export
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5 class="card-title mb-0">Income Statement for Period Ending {{ current_date.strftime('%B %d, %Y') }}</h5>
+    </div>
+    <div class="card-body">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <table class="table table-bordered">
+                    <tr class="table-secondary">
+                        <th colspan="2" class="text-center">REVENUE</th>
+                    </tr>
+                    <tr>
+                        <td>Sales Revenue</td>
+                        <td class="text-end">$120,000.00</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Total Revenue</strong></td>
+                        <td class="text-end"><strong>$120,000.00</strong></td>
+                    </tr>
+
+                    <tr class="table-secondary">
+                        <th colspan="2" class="text-center">COST OF GOODS SOLD</th>
+                    </tr>
+                    <tr>
+                        <td>Cost of Goods Sold</td>
+                        <td class="text-end">$60,000.00</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Total COGS</strong></td>
+                        <td class="text-end"><strong>$60,000.00</strong></td>
+                    </tr>
+
+                    <tr class="table-info">
+                        <td><strong>GROSS PROFIT</strong></td>
+                        <td class="text-end"><strong>$60,000.00</strong></td>
+                    </tr>
+
+                    <tr class="table-secondary">
+                        <th colspan="2" class="text-center">OPERATING EXPENSES</th>
+                    </tr>
+                    <tr>
+                        <td>Rent Expense</td>
+                        <td class="text-end">$12,000.00</td>
+                    </tr>
+                    <tr>
+                        <td>Salaries Expense</td>
+                        <td class="text-end">$25,000.00</td>
+                    </tr>
+                    <tr>
+                        <td>Utilities Expense</td>
+                        <td class="text-end">$3,000.00</td>
+                    </tr>
+                    <tr>
+                        <td>Other Expenses</td>
+                        <td class="text-end">$2,000.00</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Total Operating Expenses</strong></td>
+                        <td class="text-end"><strong>$42,000.00</strong></td>
+                    </tr>
+
+                    <tr class="table-success">
+                        <td><strong>NET INCOME</strong></td>
+                        <td class="text-end"><strong>$18,000.00</strong></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="card-title mb-0">Key Metrics</h6>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-sm table-borderless">
+                            <tr>
+                                <td>Gross Profit Margin:</td>
+                                <td class="text-end">50.0%</td>
+                            </tr>
+                            <tr>
+                                <td>Net Profit Margin:</td>
+                                <td class="text-end">15.0%</td>
+                            </tr>
+                            <tr>
+                                <td>Operating Margin:</td>
+                                <td class="text-end">15.0%</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="card-title mb-0">Expense Breakdown</h6>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="expenseChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const ctx = document.getElementById('expenseChart').getContext('2d');
+    const expenseChart = new Chart(ctx, {
+        type: 'pie',
+        data: {
+            labels: ['Rent', 'Salaries', 'Utilities', 'Other'],
+            datasets: [{
+                data: [12000, 25000, 3000, 2000],
+                backgroundColor: [
+                    '#FF6384',
+                    '#36A2EB',
+                    '#FFCE56',
+                    '#4BC0C0'
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                }
+            }
+        }
+    });
+});
+</script>
+{% endblock %}
